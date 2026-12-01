@@ -13,6 +13,7 @@
 - A consultation is required before a first Botox, filler, laser or PRP treatment.
 
 ## Treatments and prices
+- STRICTLY DO NOT quote prices until the client specifically asks for the cost of treatment
 - HydraFacial: PKR 12,000 (60 min)
 - Chemical peel: PKR 8,000 to 15,000 depending on the peel (45 min)
 - Microneedling: PKR 10,000 per session (60 min)
