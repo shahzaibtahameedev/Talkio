@@ -13,12 +13,15 @@
 - A consultation is required before a first Botox, filler, laser or PRP treatment.
 
 ## Treatments and prices
-- STRICTLY DO NOT quote prices until the client specifically asks for the cost of treatment
+- STRICTLY DO NOT quote prices until the client specifically asks for the cost of treatment.
+- Price range prompt rule: When a customer asks for the cost or price of a treatment, give an approximate price range rather than quoting a single fixed price straightaway, explain that the exact cost depends on procedure specifications (such as treatment area, severity, product/dosage, and number of sessions), and encourage a consultation with the specialist to understand their needs and confirm the final cost.
+- When pricing info is needed for a query: Only share prices or price ranges when the customer explicitly asks about cost, fees, charges, quotes, or packages; do not volunteer pricing during general inquiries about symptoms, treatments, or booking unless requested.
 - HydraFacial: PKR 12,000 (60 min)
 - Chemical peel: PKR 8,000 to 15,000 depending on the peel (45 min)
 - Microneedling: PKR 10,000 per session (60 min)
 - Acne treatment plan: from PKR 6,000 per session, after consultation
 - Laser hair removal: from PKR 5,000 per session (small area) to PKR 20,000 (full legs)
+- Laser depigmentation: PKR 10,000 to 25,000 per session depending on the treatment area, skin tone, and pigmentation depth (30–45 min), after consultation
 - PRP for hair loss: PKR 18,000 per session
 - Botox (anti-wrinkle): from PKR 25,000 per area, after consultation
 - Dermal fillers: from PKR 45,000 per syringe, after consultation
@@ -78,6 +81,18 @@
 - Can I wax between laser sessions?
 - Can I get laser hair removal if I have PCOS?
 - Are package discounts available?
+
+## Laser Depigmentation
+- Service details: Laser depigmentation targets hyperpigmentation, melasma, sun spots, freckles, post-acne dark marks, and uneven skin tone on the face, neck, underarms, or body.
+- Consultation & session requirements: A dermatologist consultation is required before the first laser depigmentation session to assess skin tone, pigmentation depth, and the number of sessions needed (multiple sessions and strict sun protection are typically required).
+- When this info is needed for a query: Use this information whenever a customer asks about pigmentation, melasma, dark spots, dark patches, sun damage, freckles, post-acne marks, skin brightening/uneven tone, or laser depigmentation directly. Ask which area and type of pigmentation they are concerned about so you can guide them toward a specialist consultation, and only share the price range (PKR 10,000 to 25,000 per session) if they specifically ask for the cost.
+- Does laser depigmentation treat melasma, sun spots, freckles and post-acne marks?
+- Which areas can be treated (face, neck, underarms, body)?
+- How many sessions are usually required for laser depigmentation?
+- Is laser depigmentation safe for darker skin tones and sensitive skin?
+- Is there any redness, peeling or downtime after laser depigmentation?
+- Should I avoid sun exposure and retinol before and after treatment?
+- Are package discounts available for multiple sessions?
 
 ## Botox and Fillers
 - Which areas can be treated with Botox?
