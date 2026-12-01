@@ -1,5 +1,15 @@
 <nav class="flex h-full w-[62px] flex-col items-center justify-between bg-wa-rail py-3" aria-label="Main navigation">
     <ul class="flex flex-col items-center gap-1">
+        <li class="mb-2">
+            <a
+                routerLink="/"
+                class="flex h-10 w-10 items-center justify-center rounded-full text-wa-muted transition-colors hover:bg-white/10 hover:text-wa-accent"
+                aria-label="Back to Clinic Dashboard"
+                title="Back to Clinic Dashboard"
+            >
+                <app-icon name="dashboard" class="h-[22px] w-[22px]" />
+            </a>
+        </li>
         @for (item of primaryItems; track item.icon) {
             <li>
                 <button

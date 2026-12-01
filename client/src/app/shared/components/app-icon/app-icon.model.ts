@@ -1,4 +1,5 @@
 export type IconName =
+    | "dashboard"
     | "chats"
     | "calls"
     | "status"

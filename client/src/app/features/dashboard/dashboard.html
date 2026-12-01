@@ -1,0 +1,426 @@
+<div class="flex min-h-screen flex-wrap items-stretch bg-[#F4F6F5] font-['Inter',system-ui,sans-serif] text-[#10201B]">
+
+  <!-- Sidebar -->
+  <nav aria-label="Main" class="flex flex-1 basis-[232px] max-w-full flex-col gap-7 border-r border-[#E3E8E6] bg-white p-6 box-border">
+    <div class="flex items-center gap-2.5 px-2">
+      <div class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#0B7A5C] text-white">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path><path d="M14.5 8.5a3 3 0 1 1-3.6 4.6"></path></svg>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-['Space_Grotesk',sans-serif] text-base font-bold">Talkio</span>
+        <span class="text-xs text-[#5B6B66]">WhatsApp assistant</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <a href="#overview" aria-current="page" class="flex min-h-[44px] items-center gap-3 rounded-[10px] bg-[#E6F2ED] px-3 py-2.5 text-sm font-semibold text-[#0A4D3B] no-underline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+        Overview
+      </a>
+      <a routerLink="/demo" class="flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-[#3D4D48] no-underline transition-colors hover:bg-black/5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        Conversations
+      </a>
+      <a href="#bookings" class="flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-[#3D4D48] no-underline transition-colors hover:bg-black/5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>
+        Bookings
+      </a>
+      <a href="#reminders" class="flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-[#3D4D48] no-underline transition-colors hover:bg-black/5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+        Reminders
+      </a>
+      <a href="#attention" class="flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-[#3D4D48] no-underline transition-colors hover:bg-black/5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+        Complaints
+        <span class="ml-auto rounded-full bg-[#FDEBD3] px-2 py-0.5 text-xs font-bold text-[#8A3C05]">3</span>
+      </a>
+      <a href="#settings" class="flex min-h-[44px] items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-[#3D4D48] no-underline transition-colors hover:bg-black/5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+        Bot settings
+      </a>
+    </div>
+
+    <div class="mt-auto flex flex-col gap-1.5 rounded-xl border border-[#E3E8E6] bg-[#FAFBFA] p-3.5">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[#5B6B66]">Connected number</span>
+      <span class="text-sm font-semibold text-[#10201B]">+92 300 1234567</span>
+      <span class="flex items-center gap-1.5 text-[13px] text-[#0A5E47]">
+        <span class="h-2 w-2 rounded-full bg-[#12A37A]"></span>
+        WhatsApp Business · live
+      </span>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="overview" class="min-w-0 flex-[999_1_560px] px-4 py-7 pb-14 sm:px-8 xl:px-10 box-border">
+    <div class="mx-auto flex max-w-[1180px] flex-col gap-6">
+
+      <!-- Header -->
+      <header class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex min-w-[260px] flex-1 basis-[380px] flex-col gap-1.5">
+          <span class="text-[13px] font-semibold text-[#5B6B66]">Skin &amp; Laser Clinic · Monday, 23 November</span>
+          <h1 class="m-0 font-['Space_Grotesk',sans-serif] text-[clamp(28px,3vw,36px)] font-bold tracking-[-0.02em] text-[#10201B]">Good morning, Doctor</h1>
+          <p class="m-0 text-[15px] leading-relaxed text-[#4A5A55]">Your assistant answers patients on WhatsApp day and night. Here is how it did {{ currentMetrics().periodPhrase }}.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div role="group" aria-label="Date range" class="flex gap-0.5 rounded-xl border border-[#DCE3E0] bg-white p-1">
+            <button
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-[9px] px-3.5 text-sm font-semibold transition-all border-0"
+              [class.btn-range-active]="selectedRange() === 'today'"
+              [class.btn-range-inactive]="selectedRange() !== 'today'"
+              [attr.aria-pressed]="selectedRange() === 'today'"
+              (click)="onSelectRange('today')"
+            >
+              Today
+            </button>
+            <button
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-[9px] px-3.5 text-sm font-semibold transition-all border-0"
+              [class.btn-range-active]="selectedRange() === 'week'"
+              [class.btn-range-inactive]="selectedRange() !== 'week'"
+              [attr.aria-pressed]="selectedRange() === 'week'"
+              (click)="onSelectRange('week')"
+            >
+              7 days
+            </button>
+            <button
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-[9px] px-3.5 text-sm font-semibold transition-all border-0"
+              [class.btn-range-active]="selectedRange() === 'month'"
+              [class.btn-range-inactive]="selectedRange() !== 'month'"
+              [attr.aria-pressed]="selectedRange() === 'month'"
+              (click)="onSelectRange('month')"
+            >
+              30 days
+            </button>
+          </div>
+          <a
+            routerLink="/demo"
+            class="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#0B7A5C] px-5 text-[15px] font-semibold text-white no-underline shadow-[0_1px_2px_rgba(16,32,27,0.12)] transition-colors hover:bg-[#075C45] cursor-pointer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+            Go to demo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Night shift hero -->
+      <section aria-label="Overnight summary" class="flex flex-wrap items-center justify-between gap-7 rounded-[20px] bg-[#18214A] p-5 sm:p-7 xl:p-8 text-white">
+        <div class="flex min-w-0 flex-1 basis-[300px] flex-col gap-2.5">
+          <span class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#C9D1F2]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+            {{ currentMetrics().nightTitle }}
+          </span>
+          <h2 class="m-0 font-['Space_Grotesk',sans-serif] text-[clamp(24px,2.6vw,32px)] font-semibold leading-tight tracking-[-0.01em]">
+            You slept. It replied to {{ currentMetrics().n.chats }} patients and booked {{ currentMetrics().n.bookings }} appointments.
+          </h2>
+          <p class="m-0 text-sm text-[#C9D1F2]">Clinic closed 10 PM – 9 AM. Every message got an answer within seconds.</p>
+        </div>
+        <div class="grid flex-1 basis-[520px] grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3">
+          <div class="flex flex-col gap-1 rounded-[14px] border border-white/15 bg-white/10 p-4">
+            <span class="font-['Space_Grotesk',sans-serif] text-[30px] font-bold">{{ currentMetrics().n.chats }}</span>
+            <span class="text-[13px] text-[#C9D1F2]">Chats answered</span>
+          </div>
+          <div class="flex flex-col gap-1 rounded-[14px] border border-white/15 bg-white/10 p-4">
+            <span class="font-['Space_Grotesk',sans-serif] text-[30px] font-bold">{{ currentMetrics().n.bookings }}</span>
+            <span class="text-[13px] text-[#C9D1F2]">Bookings made</span>
+          </div>
+          <div class="flex flex-col gap-1 rounded-[14px] border border-white/15 bg-white/10 p-4">
+            <span class="font-['Space_Grotesk',sans-serif] text-[30px] font-bold">{{ currentMetrics().n.missed }}</span>
+            <span class="text-[13px] text-[#C9D1F2]">Missed messages</span>
+          </div>
+          <div class="flex flex-col gap-1 rounded-[14px] border border-white/15 bg-white/10 p-4">
+            <span class="font-['Space_Grotesk',sans-serif] text-[30px] font-bold">{{ currentMetrics().n.reply }}</span>
+            <span class="text-[13px] text-[#C9D1F2]">Avg. first reply</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI cards -->
+      <section aria-label="Key numbers" class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
+
+        <!-- KPI 1 -->
+        <div class="flex flex-col gap-3.5 rounded-2xl border border-[#E3E8E6] bg-white p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-[#3D4D48]">Leads turned into bookings</span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#E6F2ED] text-[#0A6B50]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <span class="font-['Space_Grotesk',sans-serif] text-4xl font-bold tracking-[-0.02em] text-[#10201B]">{{ currentMetrics().k.bookings }}</span>
+            <span class="text-sm text-[#4A5A55]">of {{ currentMetrics().k.leads }} leads · <strong class="text-[#10201B]">{{ currentMetrics().k.conv }}</strong></span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-[#E3F3EC] px-2 py-1 text-xs font-semibold text-[#0A5E47]">{{ currentMetrics().k.bD }} {{ currentMetrics().cmp }}</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline [attr.points]="sparklinePointsB()" stroke="#0B7A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="flex flex-col gap-3.5 rounded-2xl border border-[#E3E8E6] bg-white p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-[#3D4D48]">Patient questions answered</span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#E8ECFA] text-[#2E3C8C]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M9.5 8.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 14.5h.01"></path></svg>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <span class="font-['Space_Grotesk',sans-serif] text-4xl font-bold tracking-[-0.02em] text-[#10201B]">{{ currentMetrics().k.queries }}</span>
+            <span class="text-sm text-[#4A5A55]">{{ currentMetrics().k.qNote }}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-[#E3F3EC] px-2 py-1 text-xs font-semibold text-[#0A5E47]">{{ currentMetrics().k.qD }} {{ currentMetrics().cmp }}</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline [attr.points]="sparklinePointsQ()" stroke="#3B4BA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="flex flex-col gap-3.5 rounded-2xl border border-[#E3E8E6] bg-white p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-[#3D4D48]">Complaints flagged</span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#FDEBD3] text-[#8A3C05]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <span class="font-['Space_Grotesk',sans-serif] text-4xl font-bold tracking-[-0.02em] text-[#10201B]">{{ currentMetrics().k.complaints }}</span>
+            <span class="text-sm text-[#4A5A55]">sent to your team</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-[#E3F3EC] px-2 py-1 text-xs font-semibold text-[#0A5E47]">{{ currentMetrics().k.cD }} {{ currentMetrics().cmp }}</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline [attr.points]="sparklinePointsC()" stroke="#C2620C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="flex flex-col gap-3.5 rounded-2xl border border-[#E3E8E6] bg-white p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-[#3D4D48]">Treatment reminders sent</span>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EFE9FB] text-[#5B3BA8]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <span class="font-['Space_Grotesk',sans-serif] text-4xl font-bold tracking-[-0.02em] text-[#10201B]">{{ currentMetrics().k.reminders }}</span>
+            <span class="text-sm text-[#4A5A55]">{{ currentMetrics().k.rNote }}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-[#E3F3EC] px-2 py-1 text-xs font-semibold text-[#0A5E47]">{{ currentMetrics().k.rD }} {{ currentMetrics().cmp }}</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline [attr.points]="sparklinePointsR()" stroke="#6B4BC0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary stat strip -->
+      <section aria-label="Performance" class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] rounded-2xl border border-[#E3E8E6] bg-white">
+        <div class="flex flex-col gap-1 border-r border-[#EEF2F0] p-5">
+          <span class="text-[13px] text-[#4A5A55]">Average reply time</span>
+          <span class="font-['Space_Grotesk',sans-serif] text-2xl font-bold text-[#10201B]">{{ currentMetrics().s.reply }}</span>
+        </div>
+        <div class="flex flex-col gap-1 border-r border-[#EEF2F0] p-5">
+          <span class="text-[13px] text-[#4A5A55]">Solved without staff</span>
+          <span class="font-['Space_Grotesk',sans-serif] text-2xl font-bold text-[#10201B]">{{ currentMetrics().s.self }}</span>
+        </div>
+        <div class="flex flex-col gap-1 border-r border-[#EEF2F0] p-5">
+          <span class="text-[13px] text-[#4A5A55]">Chats after clinic hours</span>
+          <span class="font-['Space_Grotesk',sans-serif] text-2xl font-bold text-[#10201B]">{{ currentMetrics().s.after }}</span>
+        </div>
+        <div class="flex flex-col gap-1 p-5">
+          <span class="text-[13px] text-[#4A5A55]">Value of bot bookings</span>
+          <span class="font-['Space_Grotesk',sans-serif] text-2xl font-bold text-[#10201B]">{{ currentMetrics().s.value }}</span>
+        </div>
+      </section>
+
+      <!-- Charts row -->
+      <section class="flex flex-wrap gap-4">
+        <!-- Message hours bar chart -->
+        <div class="flex min-w-0 flex-[3_1_520px] flex-col gap-4.5 rounded-2xl border border-[#E3E8E6] bg-white p-5.5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h3 class="m-0 text-[17px] font-bold text-[#10201B]">When patients message</h3>
+              <span class="text-[13px] text-[#4A5A55]">Conversations by hour of day · {{ currentMetrics().s.after }} arrive while the clinic is closed</span>
+            </div>
+            <div class="flex gap-4 text-[13px] text-[#3D4D48]">
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-[#2E3C8C]"></span>Clinic closed</span>
+              <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-[#A9D3C3]"></span>Clinic open</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="flex h-[200px] items-end gap-1 border-b border-[#DCE3E0] pb-px">
+              @for (b of hourlyBars; track b.title) {
+                <div [title]="b.title" class="flex h-full flex-1 items-end justify-center">
+                  <div class="w-full max-w-[22px] rounded-t-[5px] rounded-b-[2px] transition-all" [style.height]="b.height" [style.background]="b.color"></div>
+                </div>
+              }
+            </div>
+            <div class="flex gap-1">
+              @for (b of hourlyBars; track b.title) {
+                <span class="flex-1 text-center text-[11px] text-[#4A5A55] whitespace-nowrap">{{ b.label }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Funnel chart -->
+        <div class="flex min-w-0 flex-[2_1_340px] flex-col gap-4.5 rounded-2xl border border-[#E3E8E6] bg-white p-5.5">
+          <div class="flex flex-col gap-1">
+            <h3 class="m-0 text-[17px] font-bold text-[#10201B]">From first message to booking</h3>
+            <span class="text-[13px] text-[#4A5A55]">How new leads move through the chat · {{ currentMetrics().periodLabel }}</span>
+          </div>
+          <div class="flex flex-col gap-4">
+            @for (f of funnelStages(); track f.label) {
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between gap-2 text-sm">
+                  <span class="font-medium text-[#263631]">{{ f.label }}</span>
+                  <span class="text-[#4A5A55]"><strong class="text-[#10201B]">{{ f.value }}</strong> · {{ f.pct }}</span>
+                </div>
+                <div class="h-3 overflow-hidden rounded-full bg-[#EEF2F0]">
+                  <div class="h-full rounded-full transition-all duration-300" [style.width]="f.pct" [style.background]="f.color"></div>
+                </div>
+              </div>
+            }
+          </div>
+          <p class="m-0 border-t border-[#EEF2F0] pt-3.5 text-[13px] leading-relaxed text-[#4A5A55]">Booking confirmations and clinic location are sent automatically once a slot is chosen.</p>
+        </div>
+      </section>
+
+      <!-- Conversations + attention -->
+      <section class="flex flex-wrap gap-4">
+        <!-- Latest conversations -->
+        <div id="conversations" class="flex min-w-0 flex-[3_1_560px] flex-col gap-3.5 rounded-2xl border border-[#E3E8E6] bg-white p-5.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="m-0 text-[17px] font-bold text-[#10201B]">Latest conversations</h3>
+            <a routerLink="/demo" class="text-sm font-semibold text-[#0B7A5C] no-underline hover:text-[#075C45] cursor-pointer">View all</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[560px] border-collapse text-sm">
+              <thead>
+                <tr class="text-left text-xs uppercase tracking-[0.05em] text-[#4A5A55]">
+                  <th scope="col" class="border-b border-[#E3E8E6] px-2 py-2.5 font-semibold">Patient</th>
+                  <th scope="col" class="border-b border-[#E3E8E6] px-2 py-2.5 font-semibold">Asked about</th>
+                  <th scope="col" class="border-b border-[#E3E8E6] px-2 py-2.5 font-semibold">Outcome</th>
+                  <th scope="col" class="border-b border-[#E3E8E6] px-2 py-2.5 text-right font-semibold">Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of conversations; track c.name) {
+                  <tr>
+                    <td class="border-b border-[#EEF2F0] px-2 py-3">
+                      <div class="flex items-center gap-2.5">
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E6F2ED] text-xs font-bold text-[#0A4D3B]">{{ c.initials }}</span>
+                        <span class="font-semibold text-[#10201B]">{{ c.name }}</span>
+                      </div>
+                    </td>
+                    <td class="border-b border-[#EEF2F0] px-2 py-3 text-[#263631]">{{ c.topic }}</td>
+                    <td class="border-b border-[#EEF2F0] px-2 py-3">
+                      <span class="inline-block rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap" [style.background]="c.bg" [style.color]="c.fg">{{ c.status }}</span>
+                    </td>
+                    <td class="border-b border-[#EEF2F0] px-2 py-3 text-right text-[#4A5A55] whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5">
+                        @if (c.isNight) {
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E3C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="After hours"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                        }
+                        {{ c.time }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Needs attention -->
+        <div id="attention" class="flex min-w-0 flex-[2_1_340px] flex-col gap-3.5 rounded-2xl border border-[#E3E8E6] bg-white p-5.5">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="m-0 text-[17px] font-bold text-[#10201B]">Needs your attention</h3>
+            <span class="rounded-full bg-[#FDEBD3] px-2.5 py-1 text-xs font-bold text-[#8A3C05]">3 open</span>
+          </div>
+          <p class="m-0 text-[13px] leading-relaxed text-[#4A5A55]">The assistant replied kindly, logged these and handed them to your team.</p>
+          <div class="flex flex-col gap-2.5">
+            @for (i of issues; track i.name) {
+              <div class="flex flex-col gap-2 rounded-xl border border-[#EEE3D6] bg-[#FFFBF6] p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-[#10201B]">{{ i.name }}</span>
+                  <span class="text-xs font-semibold text-[#8A3C05]">{{ i.tag }}</span>
+                </div>
+                <span class="text-sm leading-snug text-[#263631]">“{{ i.text }}”</span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs text-[#4A5A55]">{{ i.time }}</span>
+                  <button type="button" (click)="navigateToDemo()" class="min-h-[36px] cursor-pointer rounded-[9px] border border-[#DCE3E0] bg-white px-3.5 text-[13px] font-semibold text-[#10201B] transition-colors hover:bg-[#F4F6F5]">Open chat</button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Top questions + reminders -->
+      <section class="flex flex-wrap gap-4">
+        <!-- What patients ask most -->
+        <div class="flex min-w-0 flex-1 basis-[420px] flex-col gap-4 rounded-2xl border border-[#E3E8E6] bg-white p-5.5">
+          <div class="flex flex-col gap-1">
+            <h3 class="m-0 text-[17px] font-bold text-[#10201B]">What patients ask most</h3>
+            <span class="text-[13px] text-[#4A5A55]">Share of all questions · {{ currentMetrics().periodLabel }}</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            @for (t of topics; track t.label) {
+              <div class="grid grid-cols-[minmax(0,1fr)_2fr_44px] items-center gap-3 text-sm">
+                <span class="truncate text-[#263631]">{{ t.label }}</span>
+                <div class="h-2.5 overflow-hidden rounded-full bg-[#EEF2F0]">
+                  <div class="h-full rounded-full bg-[#0B7A5C]" [style.width]="t.widthPct"></div>
+                </div>
+                <span class="text-right font-semibold text-[#10201B]">{{ t.pct }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Next treatment reminders -->
+        <div id="reminders" class="flex min-w-0 flex-1 basis-[420px] flex-col gap-3.5 rounded-2xl border border-[#E3E8E6] bg-white p-5.5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h3 class="m-0 text-[17px] font-bold text-[#10201B]">Next treatment reminders</h3>
+              <span class="text-[13px] text-[#4A5A55]">Sent on WhatsApp 24 hours before each session</span>
+            </div>
+            <a href="#reminders" class="text-sm font-semibold text-[#0B7A5C] no-underline hover:text-[#075C45]">Schedule</a>
+          </div>
+          <div class="flex flex-col">
+            @for (m of reminders; track m.name) {
+              <div class="flex items-center gap-3.5 border-b border-[#EEF2F0] py-3 last:border-b-0">
+                <div class="flex w-[76px] shrink-0 flex-col">
+                  <span class="font-['Space_Grotesk',sans-serif] text-[15px] font-bold text-[#10201B]">{{ m.time }}</span>
+                  <span class="text-xs text-[#4A5A55]">{{ m.day }}</span>
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span class="text-sm font-semibold text-[#10201B]">{{ m.name }}</span>
+                  <span class="text-[13px] text-[#4A5A55]">{{ m.treatment }}</span>
+                </div>
+                <span class="rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap" [style.background]="m.bg" [style.color]="m.fg">{{ m.status }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo CTA -->
+      <section class="flex flex-wrap items-center justify-between gap-5 rounded-[20px] border border-[#E3E8E6] bg-white p-5 sm:p-7 xl:p-8">
+        <div class="flex min-w-[260px] flex-1 basis-[360px] flex-col gap-1.5">
+          <h3 class="m-0 font-['Space_Grotesk',sans-serif] text-2xl font-bold tracking-[-0.01em] text-[#10201B]">See it talk to a patient</h3>
+          <p class="m-0 text-[15px] leading-relaxed text-[#4A5A55]">Open the live WhatsApp demo and try booking a treatment, asking a price or raising a complaint.</p>
+        </div>
+        <a
+          routerLink="/demo"
+          class="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-[#0B7A5C] px-6 text-base font-semibold text-white no-underline shadow-[0_1px_2px_rgba(16,32,27,0.12)] transition-colors hover:bg-[#075C45] cursor-pointer"
+        >
+          Go to demo
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </section>
+
+      <span class="text-center text-xs text-[#5B6B66]">Sample data for demonstration</span>
+    </div>
+  </main>
+</div>

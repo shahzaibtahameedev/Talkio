@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Assistant – Clinic Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #F4F6F5;
+      color: #10201B;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: #0B7A5C;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    a:hover {
+      color: #075C45;
+    }
+    button {
+      font-family: inherit;
+    }
+    .btn-range {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 14px;
+      min-height: 40px;
+      border-radius: 9px;
+      background: transparent;
+      color: #3D4D48;
+      transition: all 0.15s ease;
+    }
+    .btn-range[aria-pressed="true"] {
+      background: #10201B;
+      color: #FFFFFF;
+    }
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      background: #0B7A5C;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(16,32,27,0.12);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-demo:hover {
+      background: #075C45;
+      color: #FFFFFF;
+    }
+    .btn-demo:active {
+      transform: scale(0.99);
+    }
+    .btn-demo-large {
+      min-height: 52px;
+      padding: 0 24px;
+      font-size: 16px;
+    }
+    .btn-open-chat {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid #DCE3E0;
+      background: #FFFFFF;
+      color: #10201B;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+    .btn-open-chat:hover {
+      background: #F4F6F5;
+      color: #10201B;
+    }
+    .sparkline-svg {
+      overflow: visible;
+    }
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+    .bar-col:hover .bar-inner {
+      opacity: 0.85;
+    }
+    .bar-inner {
+      width: 100%;
+      max-width: 22px;
+      border-radius: 5px 5px 2px 2px;
+      transition: height 0.3s ease;
+    }
+    .funnel-bar {
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div style="min-height: 100vh; background: #F4F6F5; color: #10201B; font-family: 'Inter', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <!-- Sidebar -->
+  <nav aria-label="Main" style="flex: 1 1 232px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E3E8E6; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <div style="width: 36px; height: 36px; border-radius: 10px; background: #0B7A5C; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path><path d="M14.5 8.5a3 3 0 1 1-3.6 4.6"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">Talkio</span>
+        <span style="font-size: 12px; color: #5B6B66">WhatsApp assistant</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#overview" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; background: #E6F2ED; color: #0A4D3B; font-weight: 600; font-size: 14px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+        Overview
+      </a>
+      <a href="/demo" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; color: #3D4D48; font-weight: 500; font-size: 14px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        Conversations
+      </a>
+      <a href="#bookings" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; color: #3D4D48; font-weight: 500; font-size: 14px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>
+        Bookings
+      </a>
+      <a href="#reminders" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; color: #3D4D48; font-weight: 500; font-size: 14px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+        Reminders
+      </a>
+      <a href="#attention" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; color: #3D4D48; font-weight: 500; font-size: 14px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+        Complaints
+        <span style="margin-left: auto; font-size: 12px; font-weight: 700; background: #FDEBD3; color: #8A3C05; border-radius: 999px; padding: 2px 8px">3</span>
+      </a>
+      <a href="#settings" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border-radius: 10px; color: #3D4D48; font-weight: 500; font-size: 14px; text-decoration: none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+        Bot settings
+      </a>
+    </div>
+
+    <div style="margin-top: auto; border: 1px solid #E3E8E6; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; background: #FAFBFA">
+      <span style="font-size: 12px; color: #5B6B66; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">Connected number</span>
+      <span style="font-size: 14px; font-weight: 600">+92 300 1234567</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #0A5E47"><span style="width: 8px; height: 8px; border-radius: 50%; background: #12A37A"></span>WhatsApp Business · live</span>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="overview" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px clamp(16px, 3vw, 40px) 56px">
+    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+      <!-- Header -->
+      <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 260px; flex: 1 1 380px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B6B66">Skin &amp; Laser Clinic · Monday, 23 November</span>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3vw, 36px); font-weight: 700; letter-spacing: -0.02em">Good morning, Doctor</h1>
+          <p id="period-phrase-text" style="margin: 0; font-size: 15px; color: #4A5A55; line-height: 1.5">Your assistant answers patients on WhatsApp day and night. Here is how it did last night and today.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <div role="group" aria-label="Date range" style="display: flex; background: #FFFFFF; border: 1px solid #DCE3E0; border-radius: 12px; padding: 4px; gap: 2px">
+            <button type="button" class="btn-range" id="btn-range-today" aria-pressed="true" onclick="setRange('today')">Today</button>
+            <button type="button" class="btn-range" id="btn-range-week" aria-pressed="false" onclick="setRange('week')">7 days</button>
+            <button type="button" class="btn-range" id="btn-range-month" aria-pressed="false" onclick="setRange('month')">30 days</button>
+          </div>
+          <a href="/demo" class="btn-demo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg>
+            Go to demo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Night shift hero -->
+      <section aria-label="Overnight summary" style="background: #18214A; color: #FFFFFF; border-radius: 20px; padding: clamp(20px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #C9D1F2; text-transform: uppercase; letter-spacing: 0.08em">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+            <span id="hero-night-title">Last night, while the clinic was closed</span>
+          </span>
+          <h2 id="hero-headline" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em">You slept. It replied to 41 patients and booked 6 appointments.</h2>
+          <p style="margin: 0; font-size: 14px; color: #C9D1F2">Clinic closed 10 PM – 9 AM. Every message got an answer within seconds.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; flex: 1 1 520px">
+          <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+            <span id="hero-n-chats" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">41</span>
+            <span style="font-size: 13px; color: #C9D1F2">Chats answered</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+            <span id="hero-n-bookings" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">6</span>
+            <span style="font-size: 13px; color: #C9D1F2">Bookings made</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+            <span id="hero-n-missed" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">0</span>
+            <span style="font-size: 13px; color: #C9D1F2">Missed messages</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+            <span id="hero-n-reply" style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">6 sec</span>
+            <span style="font-size: 13px; color: #C9D1F2">Avg. first reply</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI cards -->
+      <section aria-label="Key numbers" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+
+        <!-- KPI 1 -->
+        <div style="background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #3D4D48">Leads turned into bookings</span>
+            <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #E6F2ED; color: #0A6B50; display: flex; align-items: center; justify-content: center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>
+            </span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+            <span id="kpi-bookings" style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.02em">14</span>
+            <span style="font-size: 14px; color: #4A5A55">of <span id="kpi-leads">52</span> leads · <strong id="kpi-conv" style="color: #10201B">27%</strong></span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span id="kpi-badge-b" style="font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: #E3F3EC; color: #0A5E47">+4 vs yesterday</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline id="spark-b" points="2,32 21,24 41,28 60,16 80,20 99,24 118,4" stroke="#0B7A5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div style="background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #3D4D48">Patient questions answered</span>
+            <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #E8ECFA; color: #2E3C8C; display: flex; align-items: center; justify-content: center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M9.5 8.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 14.5h.01"></path></svg>
+            </span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+            <span id="kpi-queries" style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.02em">126</span>
+            <span id="kpi-qnote" style="font-size: 14px; color: #4A5A55">across 98 chats</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span id="kpi-badge-q" style="font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: #E3F3EC; color: #0A5E47">+18% vs yesterday</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline id="spark-q" points="2,32 21,25 41,28 60,17 80,22 99,20 118,4" stroke="#3B4BA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div style="background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #3D4D48">Complaints flagged</span>
+            <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FDEBD3; color: #8A3C05; display: flex; align-items: center; justify-content: center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+            </span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+            <span id="kpi-complaints" style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.02em">3</span>
+            <span style="font-size: 14px; color: #4A5A55">sent to your team</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span id="kpi-badge-c" style="font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: #E3F3EC; color: #0A5E47">−2 vs yesterday</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline id="spark-c" points="2,13 21,23 41,4 60,32 80,13 99,13 118,32" stroke="#C2620C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div style="background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="font-size: 14px; font-weight: 600; color: #3D4D48">Treatment reminders sent</span>
+            <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #EFE9FB; color: #5B3BA8; display: flex; align-items: center; justify-content: center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+            </span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+            <span id="kpi-reminders" style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.02em">48</span>
+            <span id="kpi-rnote" style="font-size: 14px; color: #4A5A55">for upcoming sessions</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span id="kpi-badge-r" style="font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: #E3F3EC; color: #0A5E47">+6 vs yesterday</span>
+            <svg width="110" height="32" viewBox="0 0 120 36" fill="none" aria-hidden="true"><polyline id="spark-r" points="2,29 21,15 41,32 60,8 80,22 99,22 118,4" stroke="#6B4BC0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary stat strip -->
+      <section aria-label="Performance" style="background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
+        <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #EEF2F0">
+          <span style="font-size: 13px; color: #4A5A55">Average reply time</span>
+          <span id="sec-reply" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">6 sec</span>
+        </div>
+        <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #EEF2F0">
+          <span style="font-size: 13px; color: #4A5A55">Solved without staff</span>
+          <span id="sec-self" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">91%</span>
+        </div>
+        <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #EEF2F0">
+          <span style="font-size: 13px; color: #4A5A55">Chats after clinic hours</span>
+          <span id="sec-after" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">33%</span>
+        </div>
+        <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px; color: #4A5A55">Value of bot bookings</span>
+          <span id="sec-value" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Rs 186,000</span>
+        </div>
+      </section>
+
+      <!-- Charts row -->
+      <section style="display: flex; flex-wrap: wrap; gap: 16px">
+        <!-- Message hours bar chart -->
+        <div style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 700">When patients message</h3>
+              <span style="font-size: 13px; color: #4A5A55">Conversations by hour of day · <span id="chart-after-pct">33%</span> arrive while the clinic is closed</span>
+            </div>
+            <div style="display: flex; gap: 16px; font-size: 13px; color: #3D4D48">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2E3C8C"></span>Clinic closed</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #A9D3C3"></span>Clinic open</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div id="bar-chart-container" style="height: 200px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid #DCE3E0; padding-bottom: 1px">
+              <!-- Dynamically populated bars -->
+            </div>
+            <div id="bar-labels-container" style="display: flex; gap: 4px">
+              <!-- Dynamically populated labels -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Funnel chart -->
+        <div style="flex: 2 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 700">From first message to booking</h3>
+            <span style="font-size: 13px; color: #4A5A55">How new leads move through the chat · <span id="funnel-period-label">today</span></span>
+          </div>
+          <div id="funnel-container" style="display: flex; flex-direction: column; gap: 16px">
+            <!-- Dynamically populated funnel stages -->
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #4A5A55; line-height: 1.5; border-top: 1px solid #EEF2F0; padding-top: 14px">Booking confirmations and clinic location are sent automatically once a slot is chosen.</p>
+        </div>
+      </section>
+
+      <!-- Conversations + attention -->
+      <section style="display: flex; flex-wrap: wrap; gap: 16px">
+        <!-- Latest conversations -->
+        <div id="conversations" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 700">Latest conversations</h3>
+            <a href="/demo" style="font-size: 14px; font-weight: 600; text-decoration: none">View all</a>
+          </div>
+          <div style="overflow-x: auto">
+            <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px">
+              <thead>
+                <tr style="text-align: left; color: #4A5A55; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em">
+                  <th scope="col" style="padding: 10px 8px; font-weight: 600; border-bottom: 1px solid #E3E8E6">Patient</th>
+                  <th scope="col" style="padding: 10px 8px; font-weight: 600; border-bottom: 1px solid #E3E8E6">Asked about</th>
+                  <th scope="col" style="padding: 10px 8px; font-weight: 600; border-bottom: 1px solid #E3E8E6">Outcome</th>
+                  <th scope="col" style="padding: 10px 8px; font-weight: 600; border-bottom: 1px solid #E3E8E6; text-align: right">Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #E6F2ED; color: #0A4D3B; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">AK</span>
+                      <span style="font-weight: 600">Ayesha K.</span>
+                    </div>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; color: #263631">HydraFacial, Saturday slot</td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #E3F3EC; color: #0A5E47; white-space: nowrap">Booked</span>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; text-align: right; color: #4A5A55; white-space: nowrap">
+                    <span style="display: inline-flex; align-items: center; gap: 6px">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E3C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="After hours"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                      2:14 AM
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #E6F2ED; color: #0A4D3B; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">MT</span>
+                      <span style="font-weight: 600">Mehwish T.</span>
+                    </div>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; color: #263631">Acne scar consultation</td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #E3F3EC; color: #0A5E47; white-space: nowrap">Booked</span>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; text-align: right; color: #4A5A55; white-space: nowrap">
+                    <span style="display: inline-flex; align-items: center; gap: 6px">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E3C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="After hours"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                      12:31 AM
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #E6F2ED; color: #0A4D3B; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">SR</span>
+                      <span style="font-weight: 600">Sana R.</span>
+                    </div>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; color: #263631">Redness after chemical peel</td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #FDEBD3; color: #8A3C05; white-space: nowrap">Sent to doctor</span>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; text-align: right; color: #4A5A55; white-space: nowrap">
+                    <span style="display: inline-flex; align-items: center; gap: 6px">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E3C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="After hours"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                      11:52 PM
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #E6F2ED; color: #0A4D3B; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">HJ</span>
+                      <span style="font-weight: 600">Hamza J.</span>
+                    </div>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; color: #263631">Laser hair removal price</td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #EEF2F0; color: #33433E; white-space: nowrap">Answered</span>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; text-align: right; color: #4A5A55; white-space: nowrap">
+                    <span style="display: inline-flex; align-items: center; gap: 6px">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E3C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="After hours"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+                      1:47 AM
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #E6F2ED; color: #0A4D3B; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">BA</span>
+                      <span style="font-weight: 600">Bilal A.</span>
+                    </div>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; color: #263631">PRP hair therapy, session 3</td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #ECEBFA; color: #3A2E8C; white-space: nowrap">Reminder sent</span>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; text-align: right; color: #4A5A55; white-space: nowrap">
+                    <span style="display: inline-flex; align-items: center; gap: 6px">
+                      9:00 AM
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #E6F2ED; color: #0A4D3B; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">HS</span>
+                      <span style="font-weight: 600">Hira S.</span>
+                    </div>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; color: #263631">Clinic timings on Sunday</td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0">
+                    <span style="display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #EEF2F0; color: #33433E; white-space: nowrap">Answered</span>
+                  </td>
+                  <td style="padding: 12px 8px; border-bottom: 1px solid #EEF2F0; text-align: right; color: #4A5A55; white-space: nowrap">
+                    <span style="display: inline-flex; align-items: center; gap: 6px">
+                      9:12 AM
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Needs attention -->
+        <div id="attention" style="flex: 2 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 700">Needs your attention</h3>
+            <span style="font-size: 12px; font-weight: 700; background: #FDEBD3; color: #8A3C05; border-radius: 999px; padding: 4px 10px">3 open</span>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #4A5A55; line-height: 1.5">The assistant replied kindly, logged these and handed them to your team.</p>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div style="border: 1px solid #EEE3D6; background: #FFFBF6; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
+                <span style="font-weight: 600; font-size: 14px">Sana R.</span>
+                <span style="font-size: 12px; font-weight: 600; color: #8A3C05">Skin reaction</span>
+              </div>
+              <span style="font-size: 14px; color: #263631; line-height: 1.45">“My skin is red and itchy since the peel yesterday. Is this normal?”</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+                <span style="font-size: 12px; color: #4A5A55">Last night, 11:52 PM · sent to doctor</span>
+                <a href="/demo" class="btn-open-chat">Open chat</a>
+              </div>
+            </div>
+            <div style="border: 1px solid #EEE3D6; background: #FFFBF6; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
+                <span style="font-weight: 600; font-size: 14px">Usman F.</span>
+                <span style="font-size: 12px; font-weight: 600; color: #8A3C05">Billing</span>
+              </div>
+              <span style="font-size: 14px; color: #263631; line-height: 1.45">“I think I was charged twice for my last laser session.”</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+                <span style="font-size: 12px; color: #4A5A55">Today, 8:40 AM · sent to front desk</span>
+                <a href="/demo" class="btn-open-chat">Open chat</a>
+              </div>
+            </div>
+            <div style="border: 1px solid #EEE3D6; background: #FFFBF6; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
+                <span style="font-weight: 600; font-size: 14px">Zara M.</span>
+                <span style="font-size: 12px; font-weight: 600; color: #8A3C05">Waiting time</span>
+              </div>
+              <span style="font-size: 14px; color: #263631; line-height: 1.45">“I waited 40 minutes past my appointment time on Friday.”</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+                <span style="font-size: 12px; color: #4A5A55">Today, 9:05 AM · sent to manager</span>
+                <a href="/demo" class="btn-open-chat">Open chat</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top questions + reminders -->
+      <section style="display: flex; flex-wrap: wrap; gap: 16px">
+        <!-- What patients ask most -->
+        <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 700">What patients ask most</h3>
+            <span style="font-size: 13px; color: #4A5A55">Share of all questions · <span id="topics-period-label">today</span></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 2fr 44px; gap: 12px; align-items: center; font-size: 14px">
+              <span style="color: #263631; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Treatment prices</span>
+              <div style="height: 10px; background: #EEF2F0; border-radius: 999px; overflow: hidden">
+                <div style="height: 100%; width: 100%; background: #0B7A5C; border-radius: 999px"></div>
+              </div>
+              <span style="text-align: right; font-weight: 600">34%</span>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 2fr 44px; gap: 12px; align-items: center; font-size: 14px">
+              <span style="color: #263631; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Available slots</span>
+              <div style="height: 10px; background: #EEF2F0; border-radius: 999px; overflow: hidden">
+                <div style="height: 100%; width: 65%; background: #0B7A5C; border-radius: 999px"></div>
+              </div>
+              <span style="text-align: right; font-weight: 600">22%</span>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 2fr 44px; gap: 12px; align-items: center; font-size: 14px">
+              <span style="color: #263631; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Laser hair removal</span>
+              <div style="height: 10px; background: #EEF2F0; border-radius: 999px; overflow: hidden">
+                <div style="height: 100%; width: 41%; background: #0B7A5C; border-radius: 999px"></div>
+              </div>
+              <span style="text-align: right; font-weight: 600">14%</span>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 2fr 44px; gap: 12px; align-items: center; font-size: 14px">
+              <span style="color: #263631; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Location and timings</span>
+              <div style="height: 10px; background: #EEF2F0; border-radius: 999px; overflow: hidden">
+                <div style="height: 100%; width: 35%; background: #0B7A5C; border-radius: 999px"></div>
+              </div>
+              <span style="text-align: right; font-weight: 600">12%</span>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 2fr 44px; gap: 12px; align-items: center; font-size: 14px">
+              <span style="color: #263631; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Aftercare advice</span>
+              <div style="height: 10px; background: #EEF2F0; border-radius: 999px; overflow: hidden">
+                <div style="height: 100%; width: 26%; background: #0B7A5C; border-radius: 999px"></div>
+              </div>
+              <span style="text-align: right; font-weight: 600">9%</span>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 2fr 44px; gap: 12px; align-items: center; font-size: 14px">
+              <span style="color: #263631; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Other</span>
+              <div style="height: 10px; background: #EEF2F0; border-radius: 999px; overflow: hidden">
+                <div style="height: 100%; width: 26%; background: #0B7A5C; border-radius: 999px"></div>
+              </div>
+              <span style="text-align: right; font-weight: 600">9%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next treatment reminders -->
+        <div id="reminders" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 700">Next treatment reminders</h3>
+              <span style="font-size: 13px; color: #4A5A55">Sent on WhatsApp 24 hours before each session</span>
+            </div>
+            <a href="#reminders" style="font-size: 14px; font-weight: 600; text-decoration: none">Schedule</a>
+          </div>
+          <div style="display: flex; flex-direction: column">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EEF2F0">
+              <div style="width: 76px; flex: none; display: flex; flex-direction: column">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">11 AM</span>
+                <span style="font-size: 12px; color: #4A5A55">Tomorrow</span>
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600; font-size: 14px">Bilal A.</span>
+                <span style="font-size: 13px; color: #4A5A55">PRP hair therapy · session 3 of 6</span>
+              </div>
+              <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #E3F3EC; color: #0A5E47; white-space: nowrap">Confirmed</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EEF2F0">
+              <div style="width: 76px; flex: none; display: flex; flex-direction: column">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">1:30 PM</span>
+                <span style="font-size: 12px; color: #4A5A55">Tomorrow</span>
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600; font-size: 14px">Ayesha K.</span>
+                <span style="font-size: 13px; color: #4A5A55">HydraFacial · monthly</span>
+              </div>
+              <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #E3F3EC; color: #0A5E47; white-space: nowrap">Confirmed</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EEF2F0">
+              <div style="width: 76px; flex: none; display: flex; flex-direction: column">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">4 PM</span>
+                <span style="font-size: 12px; color: #4A5A55">Tomorrow</span>
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600; font-size: 14px">Fatima N.</span>
+                <span style="font-size: 13px; color: #4A5A55">Laser hair removal · session 5 of 8</span>
+              </div>
+              <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #EEF2F0; color: #33433E; white-space: nowrap">Scheduled</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #EEF2F0">
+              <div style="width: 76px; flex: none; display: flex; flex-direction: column">
+                <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">6:15 PM</span>
+                <span style="font-size: 12px; color: #4A5A55">Tomorrow</span>
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600; font-size: 14px">Omar J.</span>
+                <span style="font-size: 13px; color: #4A5A55">Chemical peel · follow-up</span>
+              </div>
+              <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #EEF2F0; color: #33433E; white-space: nowrap">Scheduled</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo CTA -->
+      <section style="background: #FFFFFF; border: 1px solid #E3E8E6; border-radius: 20px; padding: clamp(20px, 3vw, 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 360px">
+          <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">See it talk to a patient</h3>
+          <p style="margin: 0; font-size: 15px; color: #4A5A55; line-height: 1.5">Open the live WhatsApp demo and try booking a treatment, asking a price or raising a complaint.</p>
+        </div>
+        <a href="/demo" class="btn-demo btn-demo-large">
+          Go to demo
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </section>
+
+      <span style="font-size: 12px; color: #5B6B66; text-align: center">Sample data for demonstration</span>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Complete data dataset from the artboard
+  const accent = '#0B7A5C';
+  const D = {
+    today: {
+      label: 'Today', periodLabel: 'today', periodPhrase: 'last night and today', cmp: 'vs yesterday',
+      nightTitle: 'Last night, while the clinic was closed',
+      k: { bookings: '14', leads: '52', conv: '27%', bD: '+4', queries: '126', qNote: 'across 98 chats', qD: '+18%', complaints: '3', cD: '−2', reminders: '48', rNote: 'for upcoming sessions', rD: '+6' },
+      n: { chats: '41', bookings: '6', missed: '0', reply: '6 sec' },
+      s: { reply: '6 sec', self: '91%', after: '33%', value: 'Rs 186,000' },
+      funnel: [52, 39, 21, 14],
+      sp: { b: [8, 10, 9, 12, 11, 10, 14], q: [92, 101, 97, 110, 104, 107, 126], c: [5, 4, 6, 3, 5, 5, 3], r: [40, 44, 39, 46, 42, 42, 48] }
+    },
+    week: {
+      label: '7 days', periodLabel: 'last 7 days', periodPhrase: 'over the last 7 days', cmp: 'vs last week',
+      nightTitle: 'Overnight hours, last 7 days',
+      k: { bookings: '87', leads: '341', conv: '26%', bD: '+12', queries: '812', qNote: 'across 604 chats', qD: '+9%', complaints: '11', cD: '−3', reminders: '296', rNote: 'for upcoming sessions', rD: '+21' },
+      n: { chats: '274', bookings: '38', missed: '0', reply: '7 sec' },
+      s: { reply: '7 sec', self: '89%', after: '34%', value: 'Rs 1,142,000' },
+      funnel: [341, 252, 131, 87],
+      sp: { b: [62, 70, 66, 71, 75, 80, 87], q: [690, 712, 705, 744, 760, 781, 812], c: [16, 15, 14, 15, 13, 14, 11], r: [240, 251, 262, 270, 268, 275, 296] }
+    },
+    month: {
+      label: '30 days', periodLabel: 'last 30 days', periodPhrase: 'over the last 30 days', cmp: 'vs previous 30 days',
+      nightTitle: 'Overnight hours, last 30 days',
+      k: { bookings: '362', leads: '1,420', conv: '25%', bD: '+48', queries: '3,486', qNote: 'across 2,571 chats', qD: '+14%', complaints: '37', cD: '−4', reminders: '1,264', rNote: 'for upcoming sessions', rD: '+132' },
+      n: { chats: '1,180', bookings: '151', missed: '0', reply: '7 sec' },
+      s: { reply: '7 sec', self: '90%', after: '35%', value: 'Rs 4.7M' },
+      funnel: [1420, 1032, 548, 362],
+      sp: { b: [270, 285, 300, 296, 320, 341, 362], q: [2900, 3010, 3080, 3150, 3260, 3390, 3486], c: [48, 46, 44, 45, 41, 40, 37], r: [1010, 1060, 1100, 1130, 1180, 1220, 1264] }
+    }
+  };
+
+  function spark(vals) {
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    const span = (max - min) || 1;
+    return vals.map((v, i) => {
+      const x = Math.round(i * (116 / (vals.length - 1))) + 2;
+      const y = Math.round(32 - ((v - min) / span) * 28);
+      return x + ',' + y;
+    }).join(' ');
+  }
+
+  const hourly = [7, 5, 3, 2, 1, 1, 2, 4, 7, 7, 8, 8, 7, 6, 7, 7, 6, 7, 8, 9, 10, 9, 9, 8];
+  const peak = 10;
+  function hourName(h) {
+    const ap = h < 12 ? 'AM' : 'PM';
+    const hh = h % 12 === 0 ? 12 : h % 12;
+    return hh + ' ' + ap;
+  }
+
+  function renderHourlyBars() {
+    const barContainer = document.getElementById('bar-chart-container');
+    const labelContainer = document.getElementById('bar-labels-container');
+    barContainer.innerHTML = '';
+    labelContainer.innerHTML = '';
+
+    hourly.forEach((v, h) => {
+      const closed = h >= 22 || h < 9;
+      const heightPct = Math.max(4, Math.round((v / peak) * 100)) + '%';
+      const color = closed ? '#2E3C8C' : '#A9D3C3';
+      const title = hourName(h) + (closed ? ' · clinic closed' : ' · clinic open');
+
+      let lbl = '';
+      if (h === 0) lbl = '12a';
+      if (h === 6) lbl = '6a';
+      if (h === 12) lbl = '12p';
+      if (h === 18) lbl = '6p';
+
+      const col = document.createElement('div');
+      col.className = 'bar-col';
+      col.title = title;
+      col.innerHTML = `<div class="bar-inner" style="height: ${heightPct}; background: ${color}"></div>`;
+      barContainer.appendChild(col);
+
+      const span = document.createElement('span');
+      span.style.cssText = 'flex: 1; text-align: center; font-size: 11px; color: #4A5A55; white-space: nowrap';
+      span.textContent = lbl;
+      labelContainer.appendChild(span);
+    });
+  }
+
+  const stageNames = ['New leads', 'Got prices and open slots', 'Picked a time', 'Booked and confirmed'];
+  const stageColors = ['#B9D9CD', '#8DC3AF', '#4FA486', accent];
+
+  function renderFunnel(d) {
+    const funnelContainer = document.getElementById('funnel-container');
+    funnelContainer.innerHTML = '';
+    const first = d.funnel[0];
+
+    d.funnel.forEach((v, i) => {
+      const pct = Math.round((v / first) * 100) + '%';
+      const item = document.createElement('div');
+      item.style.cssText = 'display: flex; flex-direction: column; gap: 6px';
+      item.innerHTML = `
+        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px">
+          <span style="font-weight: 500; color: #263631">${stageNames[i]}</span>
+          <span style="color: #4A5A55"><strong style="color: #10201B">${v.toLocaleString('en-US')}</strong> · ${pct}</span>
+        </div>
+        <div style="height: 12px; background: #EEF2F0; border-radius: 999px; overflow: hidden">
+          <div class="funnel-bar" style="height: 100%; width: ${pct}; background: ${stageColors[i]}; border-radius: 999px"></div>
+        </div>
+      `;
+      funnelContainer.appendChild(item);
+    });
+  }
+
+  function setRange(rangeId) {
+    const d = D[rangeId] || D.today;
+
+    // Toggle button aria-pressed
+    ['today', 'week', 'month'].forEach(id => {
+      const btn = document.getElementById('btn-range-' + id);
+      if (btn) btn.setAttribute('aria-pressed', id === rangeId ? 'true' : 'false');
+    });
+
+    // Subtitle phrase & labels
+    document.getElementById('period-phrase-text').textContent =
+      'Your assistant answers patients on WhatsApp day and night. Here is how it did ' + d.periodPhrase + '.';
+    document.getElementById('hero-night-title').textContent = d.nightTitle;
+    document.getElementById('hero-headline').textContent =
+      'You slept. It replied to ' + d.n.chats + ' patients and booked ' + d.n.bookings + ' appointments.';
+    document.getElementById('funnel-period-label').textContent = d.periodLabel;
+    document.getElementById('topics-period-label').textContent = d.periodLabel;
+
+    // Overnight hero numbers
+    document.getElementById('hero-n-chats').textContent = d.n.chats;
+    document.getElementById('hero-n-bookings').textContent = d.n.bookings;
+    document.getElementById('hero-n-missed').textContent = d.n.missed;
+    document.getElementById('hero-n-reply').textContent = d.n.reply;
+
+    // KPI 1
+    document.getElementById('kpi-bookings').textContent = d.k.bookings;
+    document.getElementById('kpi-leads').textContent = d.k.leads;
+    document.getElementById('kpi-conv').textContent = d.k.conv;
+    document.getElementById('kpi-badge-b').textContent = d.k.bD + ' ' + d.cmp;
+    document.getElementById('spark-b').setAttribute('points', spark(d.sp.b));
+
+    // KPI 2
+    document.getElementById('kpi-queries').textContent = d.k.queries;
+    document.getElementById('kpi-qnote').textContent = d.k.qNote;
+    document.getElementById('kpi-badge-q').textContent = d.k.qD + ' ' + d.cmp;
+    document.getElementById('spark-q').setAttribute('points', spark(d.sp.q));
+
+    // KPI 3
+    document.getElementById('kpi-complaints').textContent = d.k.complaints;
+    document.getElementById('kpi-badge-c').textContent = d.k.cD + ' ' + d.cmp;
+    document.getElementById('spark-c').setAttribute('points', spark(d.sp.c));
+
+    // KPI 4
+    document.getElementById('kpi-reminders').textContent = d.k.reminders;
+    document.getElementById('kpi-rnote').textContent = d.k.rNote;
+    document.getElementById('kpi-badge-r').textContent = d.k.rD + ' ' + d.cmp;
+    document.getElementById('spark-r').setAttribute('points', spark(d.sp.r));
+
+    // Secondary stats
+    document.getElementById('sec-reply').textContent = d.s.reply;
+    document.getElementById('sec-self').textContent = d.s.self;
+    document.getElementById('sec-after').textContent = d.s.after;
+    document.getElementById('chart-after-pct').textContent = d.s.after;
+    document.getElementById('sec-value').textContent = d.s.value;
+
+    // Funnel
+    renderFunnel(d);
+  }
+
+  // Initialize
+  renderHourlyBars();
+  setRange('today');
+</script>
+</body>
+</html>

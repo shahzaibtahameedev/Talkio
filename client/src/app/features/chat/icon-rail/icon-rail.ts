@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
+import { RouterLink } from "@angular/router";
 
 import { ChatStore } from "../../../core/services/chat-store.service";
 import { AppIcon } from "../../../shared/components/app-icon/app-icon";
@@ -13,7 +14,7 @@ interface RailItem {
 
 @Component({
     selector: "app-icon-rail",
-    imports: [AppIcon, Avatar],
+    imports: [AppIcon, Avatar, RouterLink],
     templateUrl: "./icon-rail.html",
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: { class: "hidden h-full shrink-0 md:block" },

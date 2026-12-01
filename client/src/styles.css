@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-    --font-sans: "Segoe UI", "Helvetica Neue", Helvetica, "Lucida Grande", Arial, sans-serif;
+    --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-display: "Space Grotesk", sans-serif;
 
     --color-wa-rail: #202c33;
     --color-wa-panel: #111b21;
@@ -29,8 +30,8 @@
     }
 
     body {
-        background-color: var(--color-wa-panel);
-        color: var(--color-wa-text);
+        background-color: #F4F6F5;
+        color: #10201B;
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
     }
@@ -68,6 +69,16 @@
 
     .wa-typing-dot {
         animation: wa-typing 1.2s ease-in-out infinite;
+    }
+
+    .btn-range-active {
+        background-color: #10201B;
+        color: #FFFFFF;
+    }
+
+    .btn-range-inactive {
+        background-color: transparent;
+        color: #3D4D48;
     }
 }
 

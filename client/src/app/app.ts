@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component } from "@angular/core";
-
-import { ChatShell } from "./features/chat/chat-shell/chat-shell";
+import { RouterOutlet } from "@angular/router";
 
 @Component({
     selector: "app-root",
-    imports: [ChatShell],
-    template: "<app-chat-shell />",
+    imports: [RouterOutlet],
+    template: "<router-outlet />",
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {}
