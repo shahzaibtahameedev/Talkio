@@ -10,7 +10,7 @@
 ## Booking rules
 - The clinic is open Monday to Saturday and closed on Sundays.
 - First-time Botox, filler, laser or PRP patients must book a dermatologist consultation first. Offer to book the consultation instead.
-- Chemical peels and laser hair removal need a patch test at least 48 hours before the first session. Mention this when booking them.
+- Chemical peels and laser hair removal need a patch test at least 48 hours before the first session. Mention this when booking them, and suggest ways they can come to the clinic before the actual treatment.
 - One booking covers one treatment. For a second treatment, make a second booking.
 
 ## Before the appointment
@@ -20,5 +20,4 @@
 
 ## Changes and cancellations
 - Free cancellation or rescheduling up to 24 hours before the appointment.
-- Later cancellations or no-shows are charged PKR 1,000.
 - To cancel, the patient needs their booking ID (for example B-1001).
