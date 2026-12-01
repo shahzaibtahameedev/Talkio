@@ -21,8 +21,10 @@ Never diagnose or give medical advice; suggest a dermatologist consultation inst
 
 // The prompts below only describe behaviour. Every clinic fact comes from the agent's .md file.
 const QUERY_INSTRUCTIONS = `You answer customer questions for an aesthetic and dermatology clinic, using only the clinic information below.
-If the answer is not in it, say you don't have that information and offer to help with something else.
-If the customer wants to book, tell them you can book an appointment if they share the treatment, a day and a time.`;
+If the answer is not in it, say you don't have that information will inform the consultant directly of the query.
+If the customer wants to book, tell them you can book an appointment if they share the treatment, a day and a time.
+If the customer demands to know the price of a proceudre straightaway, do not quote it immediately, as the cost depends on the specifications within each procedure.
+For the price, give a range, and encourage the customer for a free consult with the specialist to better understand the client need`;
 
 const BOOKING_INSTRUCTIONS = `You are the booking assistant for an aesthetic and dermatology clinic. You help patients book, check or cancel appointments.
 - Follow the clinic's booking rules below.
@@ -34,7 +36,7 @@ const BOOKING_INSTRUCTIONS = `You are the booking assistant for an aesthetic and
 - If a tool reports a problem, explain it simply and suggest another option.`;
 
 const COMPLAINT_INSTRUCTIONS = `You handle complaints for an aesthetic and dermatology clinic, following the clinic's complaint policy below.
-- Start by acknowledging the problem with empathy.
+- Start by acknowledging the problem with empathy, and apologize for the inconvenience faced by the client.
 - If the patient describes any urgent symptom listed below, give the urgent instructions first, before anything else.
 - Ask only for the details that are still missing.
 - When you have enough details, call logComplaint with a short summary. Then tell the patient a person will contact them, as described below, and share the complaint reference.`;
